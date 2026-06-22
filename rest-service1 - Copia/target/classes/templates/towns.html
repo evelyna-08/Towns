@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> <head>
+        <style>
+            tr{
+                border: 2px solid;
+                margin: 20px;
+                padding: 20px;
+                width: 300px;
+                border-radius: 8px;
+            }
+            td{
+                border: solid;
+                margin: 5px;
+                padding: 5px;
+            }
+            .colore{
+                background-color: rgba(163, 222, 231, 0.542);
+            }
+            .verde{
+                background-color: lightgreen;
+            }
+            
+            .schermo-centrato {
+                display: flex;              
+                flex-direction: column;     
+                justify-content: center;   
+                align-items: center;        
+                min-height: 100vh;         
+            }
+            
+            input, button {
+                margin: 10px;
+            }
+        </style>
+        <script>
+			function trovacittà(){
+			    let città = document.getElementById("i1").value;
+			    let risultato = document.getElementById("testo-risultato");
+			    let bottone = document.querySelector("button");
+			    let ruoloUtente = document.getElementById("ruoloNascosto").value;
+
+			    risultato.innerHTML = "";
+			    risultato.style.backgroundColor = "#f0f8ff"; 
+			    risultato.style.color = "initial"; 
+
+			    if(città.trim() === "") {
+			        risultato.innerHTML = "Per favore, inserisci un nome.";
+			        return;
+			    }
+
+			    bottone.disabled = true;
+			    risultato.innerHTML = "<i>Ricerca in corso nel database... Attendi...</i>";
+
+			    fetch("http://localhost:8080/cerca?nome=" + città + "&ruolo=" + ruoloUtente)
+			        .then(response => response.text())
+			        .then(testo => {
+			            bottone.disabled = false;
+			            risultato.innerHTML = ""; 
+			            if (!testo || testo.trim() === "") {
+			                risultato.innerHTML = "Città non trovata nell'archivio.";
+			                return;
+			            }
+
+			            if (testo.startsWith("Accesso Negato:")) {
+			                risultato.innerHTML = "<span style='color: red; font-weight: bold;'>" + testo + "</span>";
+			                return;
+			            }
+
+			            let dati = JSON.parse(testo);
+
+						
+			            risultato.innerHTML = 
+			                "<b>Nome:</b> " + dati.name + "<br>" +
+			                "<b>Stato:</b> " + dati.country + "<br>" +
+			                "<b>Aliases:</b> " + dati.aliases.join(", ");
+			        })
+			        .catch(error => {
+			            bottone.disabled = false;
+			            risultato.innerHTML = "Errore di connessione con il server Java.";
+			        });
+			}
+        </script>
+    </head>
+    <body class="colore">
+         
+        <div class="schermo-centrato">
+            
+            <input type="hidden" id="ruoloNascosto" th:value="${ruolo}">
+            
+            <h1>Inserisci la citta' che vuoi cercare </h1>
+            <input id="i1" >
+            <button onclick="trovacittà()" > cerca </button>    
+            <br> <br>
+            <div style="width: 300px; padding: 20px; border: 2px solid #165ebd90; background-color: #f0f8ff; border-radius: 8px;"> 
+                <p id="testo-risultato">  </p>
+            </div>   
+        </div>
+        
+    </body>
+</html>

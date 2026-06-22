@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .colore {
+            background-color: rgba(163, 222, 231, 0.542);
+        }
+        .schermo-centrato {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: sans-serif;
+        }
+        .box-registrazione {
+            width: 300px; 
+            padding: 20px; 
+            border: 2px solid #165ebd90; 
+            background-color: #f0f8ff; 
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: lightgreen;
+            cursor: pointer;
+            font-weight: bold;
+        }
+		.tendina {
+		        font-size: 15px;      
+		        padding: 12px 20px;  
+		        border: 2px solid #165ebd90;
+		        border-radius: 6px;   
+		        background-color: rgb(255, 255, 255);
+		        cursor: pointer;
+		        min-width: 250px;      
+		    }
+    </style>
+</head>
+<body class="colore">
+
+    <div class="schermo-centrato">
+        <h1>Crea un nuovo Account</h1>
+        
+        <form action="/esegui-registrazione" method="POST" class="box-registrazione">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+            
+            <label>Email:</label>
+            <input type="email" name="email" required>
+			
+			<label  for="ruolo">Seleziona il tuo ruolo:</label><br> 
+			<select  class="tendina" id="ruolo" name="ruolo">
+				<option value="utente">Utente</option> 
+			    <option value="admin">Admin</option>
+			   
+			</select>
+            <br> 
+            <label>Password:</label>
+            <input type="password" name="password" required>
+            
+            <button type="submit">Completa Registrazione</button>
+            
+            <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+                Hai già un account? <a href="/login" style="color: #007bff; text-decoration: none;">Accedi</a>
+            </p>
+        </form>
+    </div>
+
+</body>
+</html>

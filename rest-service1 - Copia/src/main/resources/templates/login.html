@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .colore {
+            background-color: rgba(163, 222, 231, 0.542);
+        }
+        .schermo-centrato {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: sans-serif;
+        }
+        .box-login {
+            width: 300px; 
+            padding: 20px; 
+            border: 2px solid #165ebd90; 
+            background-color: #f0f8ff; 
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: lightgreen;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="colore">
+
+    <div class="schermo-centrato">
+        <h1>Accedi all'Archivio Città</h1>
+        
+		<form action="/login" method="POST" class="box-login">
+		    <label>Username:</label>
+		    <input type="text" name="username" required>
+		    
+		    <label>Password:</label>
+		    <input type="password" name="password" required>
+		    <br><br>
+		    
+		    <div th:if="${param.errore}" style="color: red; font-weight: bold; margin-bottom: 10px; text-align: center;">
+		        Le informazioni di accesso sono errate.
+		    </div>
+
+		    <button type="submit">Entra</button>
+		    
+		    <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+		        Non hai un account? <a href="/mostra-registrazione" style="color: #007bff; font-weight: bold; text-decoration: none;">Registrati</a>
+		    </p>
+		</form>
+    </div>
+
+</body>
+</html>
